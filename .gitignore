@@ -1,0 +1,5 @@
+# macOS が自動で作るファイル
+.DS_Store
+
+# Git に入れない下書き・個人メモ置き場
+private/
