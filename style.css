@@ -1,13 +1,24 @@
-/* ページ全体 */
+/* ページ全体：スマホ向けに1列。左右は余白 */
 body {
   font-family: sans-serif;
-  margin: 20px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px;
 }
 
-/* 左右に並べる入れ物 */
-.columns {
+/* 箱を縦に並べる入れ物 */
+.columns,
+aside {
   display: flex;
-  gap: 20px;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* イベントの箱は2列 */
+.events {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
 }
 
 /* 枠で囲んだ箱 */
@@ -16,11 +27,102 @@ body {
   padding: 16px;
 }
 
-/* 左の箱は広く、右の箱は狭く */
-main {
-  flex: 2;
+/* 詳細ボタン */
+.button {
+  display: inline-block;
+  border: 1px solid #333;
+  padding: 6px 16px;
+  color: #333;
+  text-decoration: none;
 }
 
-aside {
-  flex: 1;
+/* イベントの箱：中央揃え。タイトルは2行分の高さをとって、ボタンの位置をそろえる */
+.events .box {
+  text-align: center;
+  padding: 16px 8px;
+}
+
+.events h3 {
+  font-size: 14px;
+  line-height: 1.4;
+  min-height: 2.8em;
+  margin: 8px 0 16px;
+}
+
+/* 準備中の箱：グレーにして、押せない見た目に */
+.disabled,
+.disabled .button {
+  color: #aaa;
+  border-color: #ccc;
+}
+
+/* 中央に寄せたい見出し */
+.center {
+  text-align: center;
+}
+
+/* 箱ぜんたいを押せるリンクにする（文字色は黒のまま、下線なし） */
+a.box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* イベント情報の箱は縦に長く */
+.tall {
+  min-height: 240px;
+}
+
+/* 個別ページ：チラシの画像 */
+.flyer {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 16px;
+}
+
+/* 個別ページ：日程・場所・その他の箱を縦に並べる */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* 出店申込ボタン（箱ぜんたいを押せる） */
+.apply {
+  font-weight: bold;
+  padding: 20px;
+}
+
+/* 申込フォーム */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input[type="text"],
+input[type="url"],
+select,
+button {
+  font-size: 16px;
+  padding: 12px;
+  border: 1px solid #333;
+  border-radius: 0;
+  background: #fff;
+}
+
+button {
+  font-weight: bold;
+  padding: 16px;
 }

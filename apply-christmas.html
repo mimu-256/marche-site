@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出店申込 | KONOSU MARKET</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1 class="center">冬を彩るクリスマスマーケット</h1>
+  <h2 class="center">出店申込</h2>
+
+  <!-- 送信先はまだないので、押しても何も送られない -->
+  <form onsubmit="return false">
+    <label>店舗名
+      <input type="text" name="shop" required>
+    </label>
+
+    <label>担当者名
+      <input type="text" name="name" required>
+    </label>
+
+    <label>インスタグラム
+      <input type="text" name="instagram" placeholder="@_old_land">
+    </label>
+
+    <label>種類
+      <select name="kind" required>
+        <option value="">ジャンル選択</option>
+        <option>キッチンカー</option>
+        <option>飲食</option>
+        <option>古着</option>
+        <option>古道具</option>
+      </select>
+    </label>
+
+    <label>出店日
+      <select name="day" required>
+        <option value="">日付選択</option>
+        <option>12/26(土)</option>
+        <option>12/27(日)</option>
+        <option>両日</option>
+      </select>
+    </label>
+
+    <button type="submit">申し込む</button>
+  </form>
+</body>
+</html>
